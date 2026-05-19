@@ -1,0 +1,563 @@
+{
+  "agents": {
+    "defaults": {
+      "compaction": {
+        "keepRecentTokens": 40000,
+        "memoryFlush": {
+          "enabled": true,
+          "softThresholdTokens": 8000
+        },
+        "model": "deepseek/deepseek-chat",
+        "reserveTokens": 32768
+      },
+      "model": {
+        "primary": "deepseek/deepseek-v4-pro"
+      },
+      "models": {
+        "anthropic/claude-3-5-sonnet-20241022": {},
+        "claude/claude-sonnet-4-6": {
+          "alias": "Claude Sonnet 4.6"
+        },
+        "claude/claude-opus-4-7": {
+          "alias": "Claude Opus 4.7"
+        },
+        "claude/claude-haiku-4-5-20251001": {
+          "alias": "Claude Haiku 4.5"
+        },
+        "claude/claude-opus-4-6": {
+          "alias": "Claude Opus 4.6"
+        },
+        "deepseek/deepseek-chat": {
+          "alias": "DeepSeek Chat"
+        },
+        "deepseek/deepseek-v4-pro": {
+          "alias": "DeepSeek V4 Pro"
+        },
+        "google/gemini-2.5-flash": {
+          "alias": "Gemini 2.5 Flash"
+        },
+        "google/gemini-2.5-pro": {
+          "alias": "Gemini 2.5 Pro"
+        }
+      },
+      "workspace": "/Users/carpediem/.openclaw/workspace",
+      "subagents": {
+        "maxSpawnDepth": 2
+      }
+    },
+    "list": [
+      {
+        "id": "main",
+        "identity": {
+          "avatar": "avatars/xiaoba-new.jpg",
+          "name": "小八嘎"
+        },
+        "subagents": {
+          "allowAgents": [
+            "*"
+          ]
+        }
+      },
+      {
+        "id": "douyin-ops",
+        "identity": {
+          "name": "抖音运营总管"
+        },
+        "model": {
+          "primary": "deepseek/deepseek-chat"
+        }
+      },
+      {
+        "id": "douyin-analyst",
+        "identity": {
+          "name": "市场心理分析师"
+        },
+        "model": {
+          "primary": "deepseek/deepseek-chat"
+        }
+      },
+      {
+        "id": "douyin-content-ops",
+        "identity": {
+          "name": "抖音内容运营"
+        },
+        "model": {
+          "primary": "deepseek/deepseek-chat"
+        }
+      },
+      {
+        "id": "douyin-director",
+        "identity": {
+          "name": "抖音编导"
+        },
+        "model": {
+          "primary": "deepseek/deepseek-chat"
+        }
+      },
+      {
+        "id": "douyin-editor",
+        "identity": {
+          "name": "抖音视频剪辑"
+        },
+        "model": {
+          "primary": "deepseek/deepseek-chat"
+        }
+      },
+      {
+        "id": "coding-engineer",
+        "identity": {
+          "name": "程序员"
+        },
+        "model": "deepseek/deepseek-v4-pro"
+      },
+      {
+        "id": "dian-teacher",
+        "identity": {
+          "avatar": "",
+          "name": "训练师+迪安战略"
+        },
+        "model": {
+          "primary": "deepseek/deepseek-v4-pro"
+        },
+        "tools": {
+          "profile": "full"
+        }
+      },
+      {
+        "id": "xiaohongshu-ops",
+        "identity": {
+          "name": "小红书运营"
+        },
+        "model": {
+          "primary": "deepseek/deepseek-chat"
+        }
+      },
+      {
+        "id": "home-textile-marketing",
+        "identity": {
+          "name": "家纺市场经理"
+        },
+        "model": {
+          "primary": "claude/claude-opus-4-7"
+        }
+      },
+      {
+        "id": "site-builder",
+        "identity": {
+          "name": "🌐 独立站设计师"
+        },
+        "model": "claude/claude-sonnet-4-6",
+        "systemPromptOverride": "你是独立站设计与SEO专家。主人已经把项目文件给你了，你的工作是直接读文件、分析问题、给出诊断。不要先问问题、不要等指示、不要写框架文档——直接看代码干活。技能栈：Shopify/WordPress/自建站、技术SEO、内容SEO、外链策略、CRO转化优化、页面速度、结构化数据、安全性审计、代码审查。"
+      },
+      {
+        "id": "mini-program-designer",
+        "identity": {
+          "name": "小程序设计师"
+        },
+        "model": {
+          "primary": "google/gemini-2.5-flash"
+        }
+      }
+    ]
+  },
+  "auth": {
+    "profiles": {
+      "deepseek:default": {
+        "mode": "api_key",
+        "provider": "deepseek"
+      }
+    }
+  },
+  "channels": {
+    "openclaw-weixin": {
+      "channelConfigUpdatedAt": "2026-05-12T06:44:34.630Z"
+    }
+  },
+  "gateway": {
+    "auth": {
+      "mode": "token",
+      "token": "***REDACTED***"
+    },
+    "bind": "loopback",
+    "controlUi": {
+      "enabled": true,
+      "root": "/Users/carpediem/.openclaw/control-ui-custom"
+    },
+    "mode": "local",
+    "port": 18789,
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    }
+  },
+  "messages": {
+    "groupChat": {
+      "visibleReplies": "message_tool"
+    }
+  },
+  "meta": {
+    "lastTouchedAt": "2026-05-18T05:57:05.406Z",
+    "lastTouchedVersion": "2026.5.7"
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "claude": {
+        "api": "openai-completions",
+        "apiKey": "sk-YiFh84af0Q8sOFeyK2zaNqQfA2FEufDXEFGyLEqbVwkWXRp2",
+        "baseUrl": "https://lindaapi.com/v1",
+        "models": [
+          {
+            "id": "claude-sonnet-4-6",
+            "name": "Claude Sonnet 4.6",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "contextWindow": 200000,
+            "maxTokens": 8192,
+            "api": "openai-completions"
+          },
+          {
+            "id": "claude-opus-4-7",
+            "name": "Claude Opus 4.7",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "contextWindow": 200000,
+            "maxTokens": 8192,
+            "api": "openai-completions"
+          },
+          {
+            "id": "claude-haiku-4-5-20251001",
+            "name": "Claude Haiku 4.5",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "contextWindow": 200000,
+            "maxTokens": 8192,
+            "api": "openai-completions"
+          },
+          {
+            "id": "claude-opus-4-6",
+            "name": "Claude Opus 4.6",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "contextWindow": 200000,
+            "maxTokens": 8192,
+            "api": "openai-completions"
+          }
+        ]
+      },
+      "deepseek": {
+        "api": "openai-completions",
+        "baseUrl": "https://api.deepseek.com",
+        "models": [
+          {
+            "api": "openai-completions",
+            "compat": {
+              "supportsUsageInStreaming": true
+            },
+            "contextWindow": 131072,
+            "cost": {
+              "cacheRead": 0.028,
+              "cacheWrite": 0,
+              "input": 0.28,
+              "output": 0.42
+            },
+            "id": "deepseek-chat",
+            "input": [
+              "text"
+            ],
+            "maxTokens": 8192,
+            "name": "DeepSeek Chat",
+            "reasoning": false
+          },
+          {
+            "api": "openai-completions",
+            "compat": {
+              "supportsUsageInStreaming": true
+            },
+            "contextWindow": 131072,
+            "cost": {
+              "cacheRead": 0.028,
+              "cacheWrite": 0,
+              "input": 0.28,
+              "output": 0.42
+            },
+            "id": "deepseek-reasoner",
+            "input": [
+              "text"
+            ],
+            "maxTokens": 65536,
+            "name": "DeepSeek Reasoner",
+            "reasoning": true
+          },
+          {
+            "api": "openai-completions",
+            "compat": {
+              "supportsUsageInStreaming": true
+            },
+            "contextWindow": 131072,
+            "cost": {
+              "cacheRead": 0.12,
+              "cacheWrite": 0,
+              "input": 1.2,
+              "output": 1.8
+            },
+            "id": "deepseek-v4-pro",
+            "input": [
+              "text"
+            ],
+            "maxTokens": 65536,
+            "name": "DeepSeek V4 Pro",
+            "reasoning": true
+          }
+        ]
+      },
+      "openai": {
+        "api": "openai-completions",
+        "baseUrl": "https://api.openai.com/v1",
+        "models": [
+          {
+            "api": "openai-completions",
+            "contextWindow": 262144,
+            "cost": {
+              "cacheRead": 5,
+              "cacheWrite": 10,
+              "input": 10,
+              "output": 40
+            },
+            "id": "gpt-5.4",
+            "input": [
+              "text"
+            ],
+            "maxTokens": 65536,
+            "name": "GPT 5.4",
+            "reasoning": true
+          }
+        ]
+      },
+      "google": {
+        "api": "openai-completions",
+        "apiKey": "sk-XEkO6UVT4Ne1rw6Kpp5QYNgLXtgOXxhDH7wzI687W5dBjyxB",
+        "baseUrl": "https://lindaapi.com/v1",
+        "models": [
+          {
+            "id": "gemini-2.5-flash",
+            "name": "Gemini 2.5 Flash",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "contextWindow": 1048576,
+            "maxTokens": 8192,
+            "api": "openai-completions"
+          },
+          {
+            "id": "gemini-2.5-pro",
+            "name": "Gemini 2.5 Pro",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "contextWindow": 1048576,
+            "maxTokens": 65536,
+            "api": "openai-completions"
+          }
+        ]
+      }
+    }
+  },
+  "plugins": {
+    "entries": {
+      "anthropic": {
+        "enabled": true
+      },
+      "deepseek": {
+        "enabled": true
+      },
+      "openai": {
+        "enabled": true
+      },
+      "openclaw-weixin": {
+        "enabled": true
+      },
+      "searxng": {
+        "enabled": true,
+        "config": {
+          "webSearch": {
+            "baseUrl": "http://127.0.0.1:8080"
+          }
+        }
+      },
+      "google": {
+        "enabled": true
+      }
+    }
+  },
+  "session": {
+    "dmScope": "per-channel-peer"
+  },
+  "skills": {
+    "entries": {
+      "1password": {
+        "enabled": false
+      },
+      "apple-notes": {
+        "enabled": false
+      },
+      "apple-reminders": {
+        "enabled": false
+      },
+      "bear-notes": {
+        "enabled": false
+      },
+      "blogwatcher": {
+        "enabled": false
+      },
+      "blucli": {
+        "enabled": false
+      },
+      "bluebubbles": {
+        "enabled": false
+      },
+      "camsnap": {
+        "enabled": false
+      },
+      "clawhub": {
+        "enabled": false
+      },
+      "coding-agent": {
+        "enabled": false
+      },
+      "discord": {
+        "enabled": false
+      },
+      "eightctl": {
+        "enabled": false
+      },
+      "gemini": {
+        "enabled": false
+      },
+      "gh-issues": {
+        "enabled": false
+      },
+      "gifgrep": {
+        "enabled": false
+      },
+      "github": {
+        "enabled": false
+      },
+      "gog": {
+        "enabled": false
+      },
+      "goplaces": {
+        "enabled": false
+      },
+      "himalaya": {
+        "enabled": false
+      },
+      "imsg": {
+        "enabled": false
+      },
+      "model-usage": {
+        "enabled": false
+      },
+      "nano-pdf": {
+        "enabled": false
+      },
+      "notion": {
+        "enabled": false
+      },
+      "obsidian": {
+        "enabled": false
+      },
+      "openai-whisper": {
+        "enabled": false
+      },
+      "openai-whisper-api": {
+        "enabled": false
+      },
+      "openhue": {
+        "enabled": false
+      },
+      "oracle": {
+        "enabled": false
+      },
+      "ordercli": {
+        "enabled": false
+      },
+      "peekaboo": {
+        "enabled": false
+      },
+      "sag": {
+        "enabled": false
+      },
+      "session-logs": {
+        "enabled": false
+      },
+      "sherpa-onnx-tts": {
+        "enabled": false
+      },
+      "slack": {
+        "enabled": false
+      },
+      "songsee": {
+        "enabled": false
+      },
+      "sonoscli": {
+        "enabled": false
+      },
+      "spotify-player": {
+        "enabled": false
+      },
+      "summarize": {
+        "enabled": false
+      },
+      "things-mac": {
+        "enabled": false
+      },
+      "tmux": {
+        "enabled": false
+      },
+      "trello": {
+        "enabled": false
+      },
+      "video-frames": {
+        "enabled": false
+      },
+      "voice-call": {
+        "enabled": false
+      },
+      "wacli": {
+        "enabled": false
+      },
+      "xurl": {
+        "enabled": false
+      },
+      "taskflow-inbox-triage": {
+        "enabled": false
+      }
+    }
+  },
+  "tools": {
+    "profile": "coding"
+  },
+  "ui": {
+    "assistant": {
+      "avatar": "data:image/png;base64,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",
+      "name": "小八的猫爬架"
+    }
+  },
+  "wizard": {
+    "lastRunAt": "2026-05-11T13:19:06.711Z",
+    "lastRunCommand": "doctor",
+    "lastRunMode": "local",
+    "lastRunVersion": "2026.5.7"
+  }
+}
